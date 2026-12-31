@@ -77,15 +77,15 @@ These are plain meshes that can't be adjusted, for finished scenes. They aren't 
 
 | Name | What it is | Strands: Hero, Standard, Background |
 |---|---|---|
-| Rug | 4 by 6 ft, navy with a border | 1.16 million, 202,000, 1,900 |
-| Rug round diamonds | 1.2 m across, red | 750,000, 130,000, 1,300 |
-| Rug shaggy | 1.5 × 0.9 m, plain beige | 391,000, 68,000, 390 |
-| Rug mat stripes | 0.9 × 0.6 m, grey | 281,000, 49,000, 490 |
+| Rug | 4 by 6 ft, navy with a border | 1.16 million, 202,000, 10,800 |
+| Rug round diamonds | 1.2 m across, red | 750,000, 130,000, 6,900 |
+| Rug shaggy | 1.5 × 0.9 m, plain beige | 391,000, 68,000, 2,200 |
+| Rug mat stripes | 0.9 × 0.6 m, grey | 281,000, 49,000, 2,600 |
 
 | Name | What it is | Faces, with the ground: Hero, Standard, Background |
 |---|---|---|
-| Rug solid | The first one, with solid tufts | 8.4 million, 746,000, 8,500 |
-| Rug shaggy solid | The shaggy one, with solid tufts | 4.7 million, 385,000, 2,000 |
+| Rug solid | The first one, with solid tufts | 8.4 million, 746,000, 44,000 |
+| Rug shaggy solid | The shaggy one, with solid tufts | 4.7 million, 385,000, 9,300 |
 
 On the ones with strands, the ground adds up to 306,000 faces at Hero.
 
@@ -110,5 +110,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.1:** at Background, its colour matches Hero and its thin border line is back. Hero and Standard are the same as before
 - **1.1.0:** added **Solid pile**. Rugs with strands are the same as before
 - **1.0.0:** first version

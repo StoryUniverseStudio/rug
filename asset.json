@@ -4,7 +4,7 @@
   "name": "rug",
   "title": "Rug",
   "description": "An adjustable pile rug for Blender, from a small mat to a shaggy rug, with five patterns and six colours.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/rug",
@@ -84,16 +84,16 @@
   "dependencies": {
     "open": {
       "StoryUniverseStudio/canvas": "1.0.2",
-      "StoryUniverseStudio/rug-base": "1.0.0",
-      "StoryUniverseStudio/rug-pile": "1.1.0",
-      "StoryUniverseStudio/rug-yarn": "1.0.0"
+      "StoryUniverseStudio/rug-base": "1.1.0",
+      "StoryUniverseStudio/rug-pile": "1.1.1",
+      "StoryUniverseStudio/rug-yarn": "1.1.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.7.4",
+      "StoryUniverseStudio/asset-format": "1.8.0",
       "StoryUniverseStudio/canvas": "1.0.2",
-      "StoryUniverseStudio/rug-base": "1.0.0",
-      "StoryUniverseStudio/rug-pile": "1.1.0",
-      "StoryUniverseStudio/rug-yarn": "1.0.0"
+      "StoryUniverseStudio/rug-base": "1.1.0",
+      "StoryUniverseStudio/rug-pile": "1.1.1",
+      "StoryUniverseStudio/rug-yarn": "1.1.0"
     }
   }
 }

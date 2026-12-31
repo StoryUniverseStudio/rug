@@ -1,0 +1,105 @@
+{
+  "recipe": 1,
+  "name": "Rug",
+  "size": 0.5,
+  "controls": [
+    {"name": "Length", "as": "L", "default": 1.83, "min": 0.3, "max": 5, "unit": "m", "about": "1.83 by 1.22 is a 4 by 6 ft rug"},
+    {"name": "Width", "as": "W", "default": 1.22, "min": 0.3, "max": 4, "unit": "m"},
+    {"name": "Round", "as": "R", "default": 0, "min": 0, "max": 1, "on_off": true},
+    {
+      "name": "Pattern",
+      "as": "P",
+      "default": 1,
+      "min": 0,
+      "max": 4,
+      "choices": [
+        {"value": 0, "name": "Plain"},
+        {"value": 1, "name": "Border"},
+        {"value": 2, "name": "Stripes"},
+        {"value": 3, "name": "Blocks"},
+        {"value": 4, "name": "Diamonds"}
+      ]
+    },
+    {
+      "name": "Colour",
+      "as": "C",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "choices": [
+        {"value": 0, "name": "Navy"},
+        {"value": 1, "name": "Red"},
+        {"value": 2, "name": "Green"},
+        {"value": 3, "name": "Natural"},
+        {"value": 4, "name": "Grey"},
+        {"value": 5, "name": "Bright"}
+      ]
+    },
+    {"name": "Pile height", "as": "H", "default": 0.0095, "min": 0.004, "max": 0.05, "unit": "m", "about": "Over 25 mm it turns shaggy"},
+    {"name": "Trodden", "as": "T", "default": 0.35, "min": 0, "max": 1, "unit": "share", "about": "Places pressed flat by feet"},
+    {"name": "Wear", "as": "A", "default": 0.25, "min": 0, "max": 1, "unit": "share"}
+  ],
+  "worked_out": {"G": "=min(1, max(0, (H-0.012)/0.02))", "B": "=min(0.11, 0.12*min(L,W))"},
+  "uses": {
+    "canvas": "github:StoryUniverseStudio/canvas",
+    "rug-base": "github:StoryUniverseStudio/rug-base",
+    "rug-pile": "github:StoryUniverseStudio/rug-pile",
+    "rug-yarn": "github:StoryUniverseStudio/rug-yarn"
+  },
+  "parts": {"Rug base": "rug-base/Rug base", "Rug pile": "rug-pile/Rug pile"},
+  "materials": {
+    "Canvas": "canvas/Canvas",
+    "Navy rug yarn": "rug-yarn/Rug yarn",
+    "Red rug yarn": "rug-yarn/Rug yarn",
+    "Green rug yarn": "rug-yarn/Rug yarn",
+    "Natural rug yarn": "rug-yarn/Rug yarn",
+    "Grey rug yarn": "rug-yarn/Rug yarn",
+    "Bright rug yarn": "rug-yarn/Rug yarn"
+  },
+  "pieces": [
+    {
+      "name": "base",
+      "part": "Rug base",
+      "settings": {
+        "Pattern": "=P+2",
+        "Length": "=L",
+        "Width": "=W",
+        "Round": "=R",
+        "Border": "=B",
+        "Tuft spacing": "=0.0048+0.0035*G",
+        "Curled corners": "=A*0.6",
+        "Waves": "=0.15+0.4*A",
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Ground": {"choose": "=C", "from": ["Navy rug yarn", "Red rug yarn", "Green rug yarn", "Natural rug yarn", "Grey rug yarn", "Bright rug yarn"]},
+        "Back": "Canvas",
+        "Edge": {"choose": "=C", "from": ["Navy rug yarn", "Red rug yarn", "Green rug yarn", "Natural rug yarn", "Grey rug yarn", "Bright rug yarn"]}
+      }
+    },
+    {
+      "name": "pile",
+      "start": "hair",
+      "part": "Rug pile",
+      "settings": {
+        "Surface": {"piece": "base"},
+        "Pile height": "=H",
+        "Strands": "=floor(12+8*G)",
+        "Strand width": "=0.00042+0.0002*G",
+        "Tuft width": "=0.0042+0.004*G",
+        "Spread": "=0.35+0.9*G",
+        "Flop": "=0.12+0.6*G",
+        "Trodden": "=T",
+        "Uneven": "=0.12+0.25*G",
+        "Seed": 2
+      },
+      "materials": {"Yarn": {"choose": "=C", "from": ["Navy rug yarn", "Red rug yarn", "Green rug yarn", "Natural rug yarn", "Grey rug yarn", "Bright rug yarn"]}}
+    }
+  ],
+  "ready_made": [
+    {"name": "Rug"},
+    {"name": "Rug round diamonds", "settings": {"Length": 1.2, "Width": 1.2, "Round": 1, "Pattern": 4, "Colour": 1}},
+    {"name": "Rug shaggy", "settings": {"Length": 1.5, "Width": 0.9, "Pattern": 0, "Colour": 3, "Pile height": 0.035}},
+    {"name": "Rug mat stripes", "settings": {"Length": 0.9, "Width": 0.6, "Pattern": 2, "Colour": 4}}
+  ]
+}

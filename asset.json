@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "rug",
+  "title": "Rug",
+  "description": "An adjustable pile rug for Blender, from a small mat to a shaggy rug, with five patterns and six colours.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/rug",
+  "tags": ["bedroom", "carpet", "dorm", "floor", "home", "interior", "mat", "modern"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "recipes": ["Rug.json"],
+  "interface": {
+    "offers": [
+      {
+        "name": "Rug",
+        "kind": "collection",
+        "file": "Rug.blend",
+        "settings": [
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 1.83,
+            "min": 0.3,
+            "max": 5.0,
+            "description": "1.83 by 1.22 is a 4 by 6 ft rug"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 1.22, "min": 0.3, "max": 4.0},
+          {"name": "Round", "type": "integer", "default": 0, "min": 0, "max": 1, "choices": ["Off", "On"], "description": "0 off, 1 on"},
+          {
+            "name": "Pattern",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 4,
+            "choices": ["Plain", "Border", "Stripes", "Blocks", "Diamonds"],
+            "description": "0 Plain, 1 Border, 2 Stripes, 3 Blocks, 4 Diamonds"
+          },
+          {
+            "name": "Colour",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 5,
+            "choices": ["Navy", "Red", "Green", "Natural", "Grey", "Bright"],
+            "description": "0 Navy, 1 Red, 2 Green, 3 Natural, 4 Grey, 5 Bright"
+          },
+          {
+            "name": "Pile height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0095,
+            "min": 0.004,
+            "max": 0.05,
+            "description": "Over 25 mm it turns shaggy"
+          },
+          {
+            "name": "Trodden",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Places pressed flat by feet"
+          },
+          {"name": "Wear", "type": "number", "unit": "factor", "default": 0.25, "min": 0.0, "max": 1.0},
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/canvas": "1.0.2",
+      "StoryUniverseStudio/rug-base": "1.0.0",
+      "StoryUniverseStudio/rug-pile": "1.0.0",
+      "StoryUniverseStudio/rug-yarn": "1.0.0"
+    },
+    "build": {
+      "StoryUniverseStudio/asset-format": "1.7.3",
+      "StoryUniverseStudio/canvas": "1.0.2",
+      "StoryUniverseStudio/rug-base": "1.0.0",
+      "StoryUniverseStudio/rug-pile": "1.0.0",
+      "StoryUniverseStudio/rug-yarn": "1.0.0"
+    }
+  }
+}

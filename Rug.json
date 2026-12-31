@@ -37,7 +37,16 @@
     },
     {"name": "Pile height", "as": "H", "default": 0.0095, "min": 0.004, "max": 0.05, "unit": "m", "about": "Over 25 mm it turns shaggy"},
     {"name": "Trodden", "as": "T", "default": 0.35, "min": 0, "max": 1, "unit": "share", "about": "Places pressed flat by feet"},
-    {"name": "Wear", "as": "A", "default": 0.25, "min": 0, "max": 1, "unit": "share"}
+    {"name": "Wear", "as": "A", "default": 0.25, "min": 0, "max": 1, "unit": "share"},
+    {
+      "name": "Solid pile",
+      "as": "S",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "about": "Solid tufts in place of strands, for exports that can't use hair",
+      "on_off": true
+    }
   ],
   "worked_out": {"G": "=min(1, max(0, (H-0.012)/0.02))", "B": "=min(0.11, 0.12*min(L,W))"},
   "uses": {
@@ -93,13 +102,35 @@
         "Uneven": "=0.12+0.25*G",
         "Seed": 2
       },
-      "materials": {"Yarn": {"choose": "=C", "from": ["Navy rug yarn", "Red rug yarn", "Green rug yarn", "Natural rug yarn", "Grey rug yarn", "Bright rug yarn"]}}
+      "materials": {"Yarn": {"choose": "=C", "from": ["Navy rug yarn", "Red rug yarn", "Green rug yarn", "Natural rug yarn", "Grey rug yarn", "Bright rug yarn"]}},
+      "show": "=1-S"
+    },
+    {
+      "name": "solid pile",
+      "part": "Rug pile",
+      "settings": {
+        "Surface": {"piece": "base"},
+        "Pile height": "=H",
+        "Strands": "=floor(12+8*G)",
+        "Strand width": "=0.00042+0.0002*G",
+        "Tuft width": "=0.0042+0.004*G",
+        "Spread": "=0.35+0.9*G",
+        "Flop": "=0.12+0.6*G",
+        "Trodden": "=T",
+        "Uneven": "=0.12+0.25*G",
+        "Seed": 2,
+        "Solid": true
+      },
+      "materials": {"Yarn": {"choose": "=C", "from": ["Navy rug yarn", "Red rug yarn", "Green rug yarn", "Natural rug yarn", "Grey rug yarn", "Bright rug yarn"]}},
+      "show": "=S"
     }
   ],
   "ready_made": [
     {"name": "Rug"},
     {"name": "Rug round diamonds", "settings": {"Length": 1.2, "Width": 1.2, "Round": 1, "Pattern": 4, "Colour": 1}},
     {"name": "Rug shaggy", "settings": {"Length": 1.5, "Width": 0.9, "Pattern": 0, "Colour": 3, "Pile height": 0.035}},
-    {"name": "Rug mat stripes", "settings": {"Length": 0.9, "Width": 0.6, "Pattern": 2, "Colour": 4}}
+    {"name": "Rug mat stripes", "settings": {"Length": 0.9, "Width": 0.6, "Pattern": 2, "Colour": 4}},
+    {"name": "Rug solid", "settings": {"Solid pile": 1}},
+    {"name": "Rug shaggy solid", "settings": {"Length": 1.5, "Width": 0.9, "Pattern": 0, "Colour": 3, "Pile height": 0.035, "Solid pile": 1}}
   ]
 }

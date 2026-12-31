@@ -7,6 +7,7 @@ An adjustable pile rug for Blender, from a small mat to a shaggy rug, with five 
 - **Real yarn:** over a million strands on a 4 by 6 ft rug at Hero
 - **Five patterns and six colours,** square or round
 - **Flat or shaggy:** set the pile height
+- **Strands or solid tufts:** solid ones suit exports that can't use hair
 - **Lived in:** trodden places, gentle waves and curled corners
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds, built when you need them
 - **CC0:** free for anything, with no credit needed
@@ -39,10 +40,15 @@ Open `Rug.blend`, select the **Rug** empty and change its custom properties:
 | Pile height | 0.0095 m. Over 25 mm it turns shaggy | 0.004 to 0.05 m |
 | Trodden | 0.35. Places pressed flat by feet | 0 to 1 |
 | Wear | 0.25 | 0 to 1 |
+| Solid pile | 0. Solid tufts in place of strands | 0 is off, 1 is on |
 
 ![Close-up of a striped mat, with every strand showing](images/pile.jpg)
 
 ![A round red rug with diamonds, a shaggy beige one and a striped grey mat](images/kinds.jpg)
+
+**For exports such as glTF or FBX, turn on Solid pile.** They leave hair strands out, so the rug would arrive bald. Up close, strands look finer.
+
+![The same rug with strands on the left and solid tufts on the right](images/solid.jpg)
 
 ## Where the design comes from
 
@@ -76,7 +82,12 @@ These are plain meshes that can't be adjusted, for finished scenes. They aren't 
 | Rug shaggy | 1.5 × 0.9 m, plain beige | 391,000, 68,000, 390 |
 | Rug mat stripes | 0.9 × 0.6 m, grey | 281,000, 49,000, 490 |
 
-The ground adds up to 306,000 faces at Hero.
+| Name | What it is | Faces, with the ground: Hero, Standard, Background |
+|---|---|---|
+| Rug solid | The first one, with solid tufts | 8.4 million, 746,000, 8,500 |
+| Rug shaggy solid | The shaggy one, with solid tufts | 4.7 million, 385,000, 2,000 |
+
+On the ones with strands, the ground adds up to 306,000 faces at Hero.
 
 How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/main/RECIPES.md).
 
@@ -99,4 +110,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** added **Solid pile**. Rugs with strands are the same as before
 - **1.0.0:** first version

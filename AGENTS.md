@@ -16,7 +16,8 @@ An assembly of separate objects that follow one control object. The pieces come 
 
 - **Origin:** the **Rug** empty is in the middle of the underside. **Length** is along X.
 - **Pieces:** `Rug, base` is a mesh. `Rug, pile` is hair curves that grow on it.
-- **The pattern** is on the ground, and the strands copy it.
+- **The pattern** is on the ground, and the pile copies it.
+- **The pile has two pieces,** `pile` with strands and `solid pile` with a mesh. `Solid pile` shows one of them. Use the solid one for any export that can't use hair.
 
 ## Known traps
 
